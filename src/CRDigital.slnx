@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="CRDigital.Application/CRDigital.Application.csproj" />
+  <Project Path="CRDigital.Core/CRDigital.Core.csproj" />
+  <Project Path="CRDigital.Infrastructure/CRDigital.Infrastructure.csproj" />
+  <Project Path="CRDigital.Tests/CRDigital.Tests.csproj" />
+  <Project Path="CRDigital/CRDigital.csproj" />
+</Solution>

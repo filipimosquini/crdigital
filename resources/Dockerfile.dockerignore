@@ -1,0 +1,5 @@
+**
+!resources/scripts/gerar-dados.js
+!resources/sql/schema.sql
+!resources/sql/preparar-banco.sql
+!src/CRDigital.Infrastructure/indices.sql

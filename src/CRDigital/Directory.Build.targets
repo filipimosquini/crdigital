@@ -1,0 +1,8 @@
+<Project>
+  <!-- Container Tools adds these steps to every Visual Studio build, even for Project profiles. -->
+  <PropertyGroup Condition="'$(BuildingInsideVisualStudio)' == 'true' And ('$(ActiveDebugProfile)' == 'http' Or '$(ActiveDebugProfile)' == 'https')">
+    <!-- Replace escapes semicolons. Restore the target list separators before execution. -->
+    <BuildDependsOn>$([MSBuild]::Unescape($(BuildDependsOn.Replace('ContainerWaitForWarmupCompletion;', '').Replace('ContainerPrepareForBuild;', '').Replace('ContainerLaunch;', ''))))</BuildDependsOn>
+    <CleanDependsOn>$([MSBuild]::Unescape($(CleanDependsOn.Replace('ContainerClean;', ''))))</CleanDependsOn>
+  </PropertyGroup>
+</Project>

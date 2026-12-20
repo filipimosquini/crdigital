@@ -1,0 +1,46 @@
+# Compilação, publicação e pacotes .NET
+[Bb]in/
+[Oo]bj/
+[Aa]rtifacts/
+[Pp]ublish/
+*.nupkg
+*.snupkg
+
+# Configurações locais das IDEs
+.vs/
+.idea/
+*.user
+*.suo
+*.rsuser
+*.sln.docstates
+*.DotSettings.user
+
+# Testes, cobertura e diagnóstico
+TestResults/
+BenchmarkDotNet.Artifacts/
+*.trx
+*.coverage
+*.coveragexml
+coverage.*.xml
+*.log
+*.dmp
+
+# Configurações privadas e certificados locais
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+appsettings.*.Local.json
+*.pfx
+*.p12
+*.key
+*.pubxml
+
+# Dependências e massa sintética recriada pelos scripts de carga
+node_modules/
+/resources/sql/dados/*.csv
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+Desktop.ini
