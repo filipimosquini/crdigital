@@ -4,7 +4,7 @@ O CR Digital reúne em uma API de consulta os dados usados nas reuniões de dese
 
 O projeto moderniza a [aplicação de referência em .NET 8](resources/legado/README.md). O objetivo é reduzir consultas repetidas ao PostgreSQL, limitar o volume das respostas e tornar as regras de negócio verificáveis. A solução cobre as seis rotas GET do [desafio técnico](docs/desafio/README.md). Cadastro, edição e notificações ficam fora do escopo. Os dados são sintéticos.
 
-[Executar com Docker](#executar-com-docker) · [API](#consultas-da-api) · [Stack](#stack) · [Arquitetura](#arquitetura) · [DER](#modelo-de-dados) · [Regras](#regras-de-negócio) · [Comparativo](#do-legado-ao-projeto-refatorado) · [Documentação](#documentação)
+[Executar com Docker](#executar-com-docker) · [API](#consultas-da-api) · [Stack](#stack) · [Arquitetura](#arquitetura) · [DER](#modelo-de-dados) · [Regras](#regras-de-negócio) · [Comparativo](#do-legado-ao-projeto-refatorado) · [Documentação](#documentação) · [Como desenvolvi o projeto com IA](#como-desenvolvi-o-projeto-com-ia)
 
 ## Executar com Docker
 
@@ -336,3 +336,49 @@ A coluna central aponta para a implementação que serviu de referência. A últ
 | [Trade-offs](docs/tradeoffs.md) | Alternativas avaliadas, custos e limitações das escolhas |
 | [Guia do legado](resources/legado/README.md) | Execução da referência em .NET 8 e variáveis de ambiente |
 | [Orientações de desenvolvimento](src/AGENTS.md) | Organização do código, comandos e critérios para alterações |
+
+## Como desenvolvi o projeto com IA
+
+Usei o Codex como agente de desenvolvimento. Parti do enunciado, dos casos de uso e do código legado para orientar a implementação. Defini prioridades, esclareci regras de negócio e pedi ajustes a partir do comportamento observado na aplicação. O agente analisou o código, implementou alterações, executou comandos no terminal e registrou os resultados dos testes.
+
+Adotei princípios de **Spec-Driven Development (SDD)** sem usar um framework formal de SDD. As especificações evoluíram durante o trabalho. Por exemplo, ao solicitar a paginação das consultas, pedi que essa premissa também passasse a fazer parte da [arquitetura](docs/arquitetura.md#premissa-de-paginação-obrigatória).
+
+### Práticas e termos utilizados
+
+| Prática | Como foi aplicada no CR Digital |
+| --- | --- |
+| **Spec-Driven Development (SDD)** | Os [requisitos funcionais](docs/requisitos/funcionais.md) e os [casos de uso](docs/desafio/casos-de-uso.md) orientaram as seis rotas e os critérios de validação. |
+| **AI-Assisted Development** | Usei IA para apoiar a implementação, investigar erros de execução e documentar as escolhas técnicas. |
+| **Agentic Coding** | O agente editou arquivos, construiu imagens Docker e executou a suíte de testes e as medições de desempenho no ambiente do projeto. |
+| **Context Engineering** | Reuni requisitos, arquitetura, [rastreabilidade](docs/rastreabilidade.md) e [orientações de desenvolvimento](src/AGENTS.md) para contextualizar as tarefas do agente. |
+| **Prompt Engineering** | Refinei as instruções com critérios verificáveis. No dashboard, especifiquei que apenas nós integralmente iguais deveriam ser considerados duplicados. |
+| **Human-in-the-Loop (HITL)** | Testei a aplicação, relatei falhas no Visual Studio e no Swagger e condicionei a adoção de novos índices à simplicidade da solução e à demonstração de ganho. |
+| **AI-Assisted Reverse Engineering** | O agente comparou o legado com os requisitos e identificou regras preservadas, alteradas ou fora do escopo na [matriz de rastreabilidade](#rastreabilidade-das-regras). |
+| **AI-Assisted Refactoring** | O agente reorganizou as consultas em lotes e ajustou a seleção de períodos do dashboard. As alternativas e os custos estão nos [trade-offs](docs/tradeoffs.md#índices-do-dashboard). |
+| **AI-Assisted Testing** | O agente criou e executou testes automatizados e comparou as respostas das 244 páginas do dashboard antes e depois da otimização de SQL. O [experimento](docs/DECISOES.md#desempenho-do-dashboard-após-a-indexação) registra o método e os resultados. |
+
+### Sugestão de commit para a entrega inicial
+
+<details>
+<summary>Ver mensagem no formato Conventional Commits</summary>
+
+```text
+feat: moderniza o backend do CR Digital com desenvolvimento orientado por especificações
+
+- Implementa API REST em .NET 10 com arquitetura em camadas e CQRS
+- Migra as regras de negócio do legado aplicáveis às seis consultas
+- Implementa consultas parametrizadas com Dapper e PostgreSQL
+- Adiciona paginação, índices e otimizações de desempenho
+- Implementa testes unitários e de integração
+- Configura ambiente reproduzível com Docker Compose
+- Documenta arquitetura, DER, decisões técnicas e trade-offs
+- Relaciona requisitos e regras do legado à implementação atual
+
+Desenvolvimento orientado por especificações (SDD), com apoio do Codex,
+Agentic Coding, Context Engineering e supervisão humana (Human-in-the-Loop).
+
+Validação com 39 testes automatizados aprovados, comparação de integridade
+das respostas e medições de desempenho do dashboard.
+```
+
+</details>
